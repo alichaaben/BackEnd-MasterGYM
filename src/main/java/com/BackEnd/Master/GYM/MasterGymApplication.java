@@ -22,7 +22,8 @@ public class MasterGymApplication {
 	private final AppUserRepo appUserRepository;
 	private final RolesRepo rolesRepo;
 	private final PasswordEncoder passwordEncoder;
-	public static void main(String[] args) {
+
+    public static void main(String[] args) {
 		SpringApplication.run(MasterGymApplication.class, args);
 	}
 

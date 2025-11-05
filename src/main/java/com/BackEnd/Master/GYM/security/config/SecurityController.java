@@ -48,14 +48,13 @@ public class SecurityController {
     }
     
     @PostMapping("/login")
-public Map<String, String> login(@RequestParam String userName, @RequestParam String password) {
+    public Map<String, String> login(@RequestParam String userName, @RequestParam String password) {
+
     Authentication authentication = authenticationManager.authenticate(
         new UsernamePasswordAuthenticationToken(userName, password)
     );
 
-
     AppUsers user = appUserRepo.findByUserName(userName);
-
     Instant instant = Instant.now();
     String scope = authentication.getAuthorities().stream()
         .map(GrantedAuthority::getAuthority)

@@ -65,6 +65,9 @@ public class WebSecurityConfig {
 
                 // Configuration des autorisations
                 .authorizeHttpRequests(auth -> auth
+                        // swagger ui documentation
+                        .requestMatchers("/swagger-ui/**").permitAll()
+                        .requestMatchers("/v3/**").permitAll()
                         // Accès libre pour le login
                         .requestMatchers("/auth/login/**").permitAll()
                         .requestMatchers("/training-sessions/**").permitAll()
